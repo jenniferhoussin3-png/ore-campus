@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oré – Université de Lomé</title>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --fg: #0f172a;
+  --mut: #64748b;
+  --bd: #e2e8f0;
+  --blue: #1d4ed8;
+  --blue-dark: #1e3a8a;
+  --blue-soft: #eff6ff;
+  --ok: #16a34a;
+  --ok-bg: #dcfce7;
+  --warn: #d97706;
+  --warn-bg: #fef3c7;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: var(--fg); }
+.app { display: flex; flex-direction: column; height: 100%; max-width: 480px; margin: 0 auto; background: var(--bg); position: relative; overflow: hidden; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--bd); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+.brand-txt b { display: block; font-size: 16px; line-height: 1.1; }
+.brand-txt small { color: var(--mut); font-size: 11px; }
+.status-pill { font-size: 11px; font-weight: 600; color: var(--ok); background: var(--ok-bg); padding: 4px 10px; border-radius: 99px; display: flex; align-items: center; gap: 5px; }
+.status-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.status-pill.off { color: var(--warn); background: var(--warn-bg); }
+.status-pill.off::before { background: var(--warn); }
+main { flex: 1; overflow-y: auto; padding: 14px; }
+.alert-bar { background: var(--warn-bg); border: 1px solid #fcd34d; color: #92400e; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 14px; }
+h1.sec-title { margin: 0 0 2px; font-size: 20px; }
+p.sec-sub { margin: 0 0 14px; font-size: 12.5px; color: var(--mut); }
+.card { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+.post-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.post-author { display: flex; align-items: center; gap: 10px; }
+.av { width: 38px; height: 38px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-weight: 700; display: grid; place-items: center; font-size: 13px; flex: none; }
+.tag { font-size: 11px; font-weight: 600; color: var(--blue); background: var(--blue-soft); padding: 3px 9px; border-radius: 99px; }
+.doc-box { background: linear-gradient(135deg, #1d4ed8, #1e40af); color: #fff; border-radius: 12px; padding: 16px; margin: 10px 0; }
+.doc-box small { font-size: 10px; letter-spacing: .8px; text-transform: uppercase; opacity: .85; font-weight: 700; }
+.doc-box h3 { margin: 4px 0 4px; font-size: 18px; }
+.doc-box p { margin: 0; font-size: 12px; opacity: .9; }
+.post-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--mut); margin-top: 8px; }
+.post-acts { display: flex; gap: 14px; }
+.post-acts button { border: 0; background: none; color: var(--mut); font-size: 12.5px; cursor: pointer; padding: 0; }
+.saved-badge { color: var(--ok); font-weight: 600; font-size: 12px; }
+.tabs-pill { display: flex; background: #e2e8f0; padding: 3px; border-radius: 10px; margin-bottom: 12px; }
+.tabs-pill button { flex: 1; border: 0; background: transparent; padding: 7px; border-radius: 8px; font-weight: 600; font-size: 12.5px; color: var(--mut); cursor: pointer; }
+.tabs-pill button.on { background: var(--card); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.chat-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bd); cursor: pointer; }
+.chat-row:last-child { border-bottom: 0; }
+.badge { background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 4px; border-bottom: 1px solid var(--bd); text-align: left; }
+th { font-size: 11px; color: var(--mut); text-transform: uppercase; }
+.grade-ok { color: var(--ok); font-weight: 700; }
+.grade-warn { color: var(--warn); font-weight: 700; }
+label { display: block; font-size: 12px; font-weight: 600; color: var(--mut); margin-top: 8px; }
+input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--bd); border-radius: 10px; margin-top: 4px; font: inherit; font-size: 13.5px; background: var(--card); color: var(--fg); }
+.btn { border: 0; background: var(--blue); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; width: 100%; margin-top: 12px; }
+.btn.outline { background: var(--blue-soft); color: var(--blue); margin-top: 6px; }
+.id-card { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.id-card .top { display: flex; justify-content: space-between; align-items: flex-start; }
+.id-card .ver { background: rgba(22,163,74,.25); border: 1px solid #4ade80; color: #bbf7d0; font-size: 11px; padding: 3px 9px; border-radius: 99px; font-weight: 600; }
+.id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; font-size: 12px; }
+.id-grid span { opacity: .75; display: block; font-size: 10px; text-transform: uppercase; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--bd); font-size: 13.5px; }
+.setting-row:last-child { border-bottom: 0; }
+nav { display: flex; background: var(--card); border-top: 1px solid var(--bd); padding: 6px 2px calc(6px + env(safe-area-inset-bottom, 0px)); }
+nav button { flex: 1; border: 0; background: none; color: var(--mut); font-size: 10.5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; }
+nav button span { font-size: 18px; }
+nav button.on { color: var(--blue); font-weight: 700; }
+.qr-modal { position: absolute; inset: 0; background: rgba(15,23,42,.55); display: none; place-items: center; padding: 20px; z-index: 20; }
+.qr-modal.show { display: grid; }
+.qr-box { background: var(--card); border-radius: 16px; padding: 20px; width: 100%; text-align: center; }
+.qr-fake { width: 140px; height: 140px; margin: 12px auto; background: repeating-linear-gradient(45deg,#0f172a 0 6px,#fff 6px 12px); border: 6px solid #fff; box-shadow: 0 0 0 2px #0f172a; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-txt">
+        <b>Oré</b>
+        <small>Université de Lomé</small>
+      </div>
+    </div>
+    <div id="net" class="status-pill">En ligne</div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav id="nav"></nav>
+
+  <div id="qrModal" class="qr-modal" onclick="this.classList.remove('show')">
+    <div class="qr-box" onclick="event.stopPropagation()">
+      <h3 style="margin:0 0 4px">Reçu officiel QR</h3>
+      <p id="qrNo" style="margin:0;color:var(--mut);font-size:12.5px"></p>
+      <div class="qr-fake"></div>
+      <p id="qrDesc" style="font-size:12.5px;color:var(--mut)"></p>
+      <button class="btn" onclick="document.getElementById('qrModal').classList.remove('show')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const POSTS = [
+  { id: 'p1', ini: 'DA', author: 'Direction des Affaires Académiques', meta: 'Publication Officielle • Il y a 25 min', tag: 'Examens', text: 'Le calendrier des examens du Semestre 2 est désormais disponible. Les épreuves écrites de Génie Civil débuteront le lundi 15 février 2027 à 08h00 dans les amphithéâtres A et B.', docTitle: 'Calendrier Officiel S2', docSub: 'Session Normale • Février 2027', likes: 142, com: 18 },
+  { id: 'p2', ini: 'AD', author: 'Aïcha Diallo', meta: 'Étudiante • L1 Génie Civil • Il y a 2 h', tag: 'Entraide', text: 'Sortie pédagogique obligatoire ce vendredi 25 décembre sur le chantier du pont de Zanguéra. Le port des équipements de sécurité (casque et gilet) est strictement requis.', docTitle: 'Visite de Chantier', docSub: 'Départ 07h30 devant l’EPL', likes: 89, com: 12 }
+];
+const CHATS = [
+  { id: 'c1', ini: 'GC', name: 'L1 Génie Civil - Promo 2026', last: 'Koffi : Merci pour le PDF de Mécanique !', time: '14:12', badge: 2 },
+  { id: 'c2', ini: 'DA', name: 'Délégués & Administration', last: 'Admin : La salle 204 est réservée pour demain.', time: '11:30', badge: 1 },
+  { id: 'c3', ini: 'SK', name: 'Sébastien K. (Binôme)', last: 'Tu as fini la partie calculs ?', time: '09:45', badge: 0 }
+];
+const GRADES = [
+  { mat: 'Résistance des matériaux', cr: '4 crédits', d: 15.5, e: 14, m: 14.6 },
+  { mat: 'Hydraulique générale', cr: '3 crédits', d: 12, e: 13.5, m: 12.9 },
+  { mat: 'Béton armé I', cr: '4 crédits', d: 16, e: 15, m: 15.4 },
+  { mat: 'Mécanique des sols', cr: '3 crédits', d: 10.5, e: 8.5, m: 9.3 },
+  { mat: 'Topographie appliquée', cr: '2 crédits', d: 14.5, e: 16, m: 15.4 }
+];
+let CLAIMS = [
+  { no: 'REC-2026-0891', mat: 'Mécanique des sols', note: '8.5/20', motif: 'Erreur de report sur la note d’examen (copie corrigée indique 18.5/20).', date: '20/12/2026', st: 'En cours' },
+  { no: 'REC-2026-0742', mat: 'Hydraulique générale', note: '10.0/20', motif: 'Oubli de comptabilisation du bonus de TP.', date: '10/12/2026', st: 'Validée' }
+];
+const NAV = [
+  ['home', '🏠', 'Accueil'],
+  ['news', '📰', 'Actualités'],
+  ['chat', '💬', 'Messages'],
+  ['notes', '📖', 'Notes'],
+  ['claims', '📄', 'Réclamations'],
+  ['profile', '👤', 'Profil']
+];
+let tab = 'home', chatMode = 'disc';
+
+function renderNav() {
+  document.getElementById('nav').innerHTML = NAV.map(([k, i, l]) =>
+    `<button class="${tab === k ? 'on' : ''}" onclick="tab='${k}';render()"><span>${i}</span>${l}</button>`
+  ).join('');
+}
+
+function postCard(p) {
+  return `<div class="card">
+    <div class="post-head">
+      <div class="post-author"><div class="av">${p.ini}</div><div><b>${p.author}</b><div style="font-size:11px;color:var(--mut)">${p.meta}</div></div></div>
+      <span class="tag">${p.tag}</span>
+    </div>
+    <p style="margin:6px 0;font-size:13.5px">${p.text}</p>
+    <div class="doc-box"><small>Document officiel</small><h3>${p.docTitle}</h3><p>${p.docSub}</p></div>
+    <div class="post-foot">
+      <div class="post-acts"><button>🤍 ${p.likes}</button><button>💬 ${p.com}</button></div>
+      <span class="saved-badge">✓ Sauvegardée</span>
+    </div>
+  </div>`;
+}
+
+function render() {
+  renderNav();
+  const net = document.getElementById('net');
+  net.textContent = navigator.onLine ? 'En ligne' : 'Hors ligne';
+  net.className = 'status-pill' + (navigator.onLine ? '' : ' off');
+  const v = document.getElementById('view');
+
+  if (tab === 'home' || tab === 'news') {
+    v.innerHTML = `<div class="alert-bar">⚠️ Urgent : Cours de Mécanique des sols déplacé à 14h • Amphi B</div>
+      <h1 class="sec-title">${tab === 'home' ? 'Fil d’actualité' : 'Actualités officielles'}</h1>
+      <p class="sec-sub">Restez informé en temps réel</p>
+      ${POSTS.map(postCard).join('')}`;
+  } else if (tab === 'chat') {
+    v.innerHTML = `<h1 class="sec-title">Messagerie</h1>
+      <p class="sec-sub">Groupes de classe, délégués et étudiants</p>
+      <div class="tabs-pill">
+        <button class="${chatMode === 'disc' ? 'on' : ''}" onclick="chatMode='disc';render()">Discussions</button>
+        <button class="${chatMode === 'grp' ? 'on' : ''}" onclick="chatMode='grp';render()">Groupes de classe</button>
+      </div>
+      <div class="card">
+        ${CHATS.map(c => `<div class="chat-row">
+          <div class="av">${c.ini}</div>
+          <div style="flex:1"><b>${c.name}</b><div style="font-size:12px;color:var(--mut)">${c.last}</div></div>
+          <div style="text-align:right"><div style="font-size:11px;color:var(--mut)">${c.time}</div>${c.badge ? `<span class="badge">${c.badge}</span>` : ''}</div>
+        </div>`).join('')}
+      </div>`;
+  } else if (tab === 'notes') {
+    v.innerHTML = `<h1 class="sec-title">Mes notes</h1>
+      <p class="sec-sub">Semestre en cours • Génie Civil L1</p>
+      <div class="card"><table>
+        <tr><th>Matière</th><th>Devoir</th><th>Examen</th><th>Moyenne</th></tr>
+        ${GRADES.map(g => `<tr>
+          <td><b>${g.mat}</b><div style="font-size:11px;color:var(--mut)">${g.cr}</div></td>
+          <td>${g.d}</td><td>${g.e}</td>
+          <td class="${g.m >= 10 ? 'grade-ok' : 'grade-warn'}">${g.m}</td>
+        </tr>`).join('')}
+      </table></div>`;
+  } else if (tab === 'claims') {
+    v.innerHTML = `<h1 class="sec-title">Mes réclamations</h1>
+      <p class="sec-sub">Déposez une demande et obtenez un reçu officiel</p>
+      <div class="card">
+        <b>Nouvelle réclamation de note</b>
+        <label>Matière concernée<select id="cMat">${GRADES.map(g => `<option>${g.mat}</option>`).join('')}</select></label>
+        <label>Note contestée<input id="cNote" placeholder="Ex : 8.5"></label>
+        <label>Motif de la réclamation<textarea id="cMotif" rows="2" placeholder="Expliquez brièvement le problème..."></textarea></label>
+        <button class="btn" onclick="submitClaim()">Envoyer et générer le reçu QR</button>
+      </div>
+      <h3 style="margin:14px 0 8px;font-size:15px">Historique de suivi</h3>
+      ${CLAIMS.map((c, i) => `<div class="card">
+        <div class="post-head" style="margin-bottom:4px"><b>${c.no}</b><span class="tag" style="background:${c.st === 'Validée' ? 'var(--ok-bg);color:var(--ok)' : 'var(--warn-bg);color:var(--warn)'}">${c.st}</span></div>
+        <div style="font-size:13px"><b>${c.mat}</b> • Note : ${c.note}</div>
+        <div style="font-size:12px;color:var(--mut);margin:4px 0">${c.motif}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;color:var(--mut)">
+          <span>Déposée le ${c.date}</span>
+          <a href="#" style="color:var(--blue);font-weight:700;text-decoration:none" onclick="openQR(${i});return false">Voir le reçu QR</a>
+        </div>
+      </div>`).join('')}`;
+  } else if (tab === 'profile') {
+    v.innerHTML = `<div class="id-card">
+        <div class="top">
+          <div><small style="opacity:.8;letter-spacing:.6px">UNIVERSITÉ DE LOMÉ</small><h2 style="margin:2px 0">Yazid K. Mensah</h2><div style="font-size:12.5px;opacity:.9">Génie Civil • Licence 1 (L1)</div></div>
+          <span class="ver">✓ Vérifié</span>
+        </div>
+        <div class="id-grid">
+          <div><span>Matricule</span><b>UL-2026-GC0482</b></div>
+          <div><span>Établissement</span><b>École Polytechnique (EPL)</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <button class="btn outline" style="margin-top:0">🛡️ Aperçu Espace Administration</button>
+      </div>
+      <div class="card">
+        <div class="setting-row"><span>Sécurité & Confidentialité</span><b style="color:var(--ok)">Protégé</b></div>
+        <div class="setting-row"><span>Stockage hors connexion</span><span style="color:var(--mut)">24,5 Mo utilisés</span></div>
+        <div class="setting-row"><span>Notifications urgentes</span><b style="color:var(--blue)">Activées</b></div>
+      </div>`;
+  }
+}
+
+function submitClaim() {
+  const mat = document.getElementById('cMat').value;
+  const note = document.getElementById('cNote').value.trim() || 'Non précisée';
+  const motif = document.getElementById('cMotif').value.trim();
+  if (!motif) return alert('Indiquez le motif de la réclamation.');
+  const no = 'REC-2026-' + (1000 + Math.floor(Math.random() * 9000));
+  CLAIMS.unshift({ no, mat, note, motif, date: new Date().toLocaleDateString('fr-FR'), st: 'En cours' });
+  render();
+  openQR(0);
+}
+
+function openQR(i) {
+  const c = CLAIMS[i];
+  document.getElementById('qrNo').textContent = c.no + ' • ' + c.st;
+  document.getElementById('qrDesc').textContent = c.mat + ' (' + c.note + ') – ' + c.date;
+  document.getElementById('qrModal').classList.add('show');
+}
+
+addEventListener('online', render);
+addEventListener('offline', render);
+render();
+</script>
+</body>
+</html>
